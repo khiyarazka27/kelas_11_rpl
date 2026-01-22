@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeri Momen Kelas - RPL Class</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .hero-title {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .animated-underline {
+            position: relative;
+            display: inline-block;
+        }
+
+        .animated-underline::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            bottom: -5px;
+            left: 0;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transform: scaleX(0);
+            transform-origin: bottom right;
+            transition: transform 0.3s ease;
+        }
+
+        .animated-underline:hover::after {
+            transform: scaleX(1);
+            transform-origin: bottom left;
+        }
+
+        .gallery-img {
+            height: 320px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .moment-card:hover .gallery-img {
+            transform: scale(1.05);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            width: 100%;
+            max-width: 1200px;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-header {
+            padding: 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-body {
+            padding: 24px;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .photos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .photo-item img:hover {
+            transform: scale(1.03);
+        }
+
+        .upload-area {
+            border: 3px dashed #cbd5e0;
+            transition: all 0.3s ease;
+        }
+
+        .upload-area.dragover {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .new-badge {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.7;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        .moment-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 12px;
+            background: #f8fafc;
+            border-radius: 12px;
+        }
+
+        /* Loading spinner */
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-gradient-to-br from-gray-50 to-gray-100">
+    <!-- NAVBAR GLASSMORPHISM -->
+    <header class="sticky top-0 z-50 glass-effect shadow-lg">
+        <nav class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Logo dengan ikon -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 gradient-bg rounded-lg flex items-center justify-center">
+                        <i class="fas fa-code text-white text-xl"></i>
+                    </div>
+                    <a href="index.html" class="text-2xl font-bold text-gray-900">
+                        <span class="gradient-text">RPL</span>
+                        <span class="text-gray-700">Class</span>
+                    </a>
+                </div>
+
+                <!-- Menu Navigasi -->
+                <div class="space-x-8 hidden md:flex">
+                    <a href="index.html"
+                        class="text-gray-700 hover:text-indigo-600 font-medium animated-underline py-2">
+                        <i class="fas fa-home mr-2"></i>Home
+                    </a>
+                    <a href="struktur.html"
+                        class="text-gray-700 hover:text-indigo-600 font-medium animated-underline py-2">
+                        <i class="fas fa-sitemap mr-2"></i>Struktur
+                    </a>
+                    <a href="galeri.html" class="text-indigo-600 font-medium animated-underline py-2">
+                        <i class="fas fa-images mr-2"></i>Galeri
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <button class="md:hidden text-gray-700">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+        <!-- HEADER SECTION -->
+        <div class="text-center mb-16">
+            <h1 class="hero-title text-4xl md:text-6xl font-black text-gray-900 mb-6">
+                <span class="gradient-text">Momen Kelas</span> RPL
+            </h1>
+            <div class="relative inline-block mb-8">
+                <p class="text-xl md:text-2xl text-gray-700 font-light italic relative z-10 px-6">
+                    // Kenangan yang abadi dalam frame
+                </p>
+                <div class="absolute -inset-4 gradient-bg opacity-10 blur-xl rounded-full"></div>
+            </div>
+            <p class="text-gray-600 max-w-2xl mx-auto">
+                Kumpulan foto momen berharga kelas RPL 2024. Dari belajar bersama, kegiatan kelas,
+                sampai canda tawa yang tak terlupakan.
+            </p>
+        </div>
+
+        <!-- MOMEN TERBARU -->
+        <div class="mb-20">
+            <div class="flex justify-between items-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900">
+                    <i class="fas fa-star gradient-text mr-4"></i>
+                    Momen Kelas
+                </h2>
+                <div class="flex items-center space-x-4">
+                    <span class="px-5 py-2 bg-blue-100 text-blue-600 font-bold rounded-full">
+                        <i class="fas fa-images mr-2"></i>Total: <span id="totalMomentsCount">0</span> Momen
+                    </span>
+                    <button onclick="clearAllData()"
+                        class="px-4 py-2 bg-red-100 text-red-600 hover:bg-red-200 font-medium rounded-full transition text-sm">
+                        <i class="fas fa-trash mr-1"></i>Reset Data
+                    </button>
+                </div>
+            </div>
+
+            <div class="space-y-12" id="momentsContainer">
+                <!-- Loading indicator -->
+                <div id="loadingIndicator" class="text-center py-12">
+                    <div class="spinner"></div>
+                    <p class="text-gray-600 mt-4">Memuat momen...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION UPLOAD FOTO BARU (DI BAWAH) -->
+        <div class="mb-20 glass-effect rounded-3xl shadow-2xl p-10 max-w-6xl mx-auto">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl md:text-4xl font-bold gradient-text mb-6">
+                    <i class="fas fa-cloud-upload-alt mr-4"></i>
+                    Upload Momen Baru
+                </h2>
+                <p class="text-gray-600 text-lg">Bagikan momen terbaru kelasmu. Data akan tersimpan permanen di browser!
+                </p>
+            </div>
+
+            <!-- FORM UPLOAD -->
+            <div id="uploadForm" class="space-y-8">
+                <div class="upload-area p-12 rounded-2xl text-center cursor-pointer" id="dropArea">
+                    <div class="w-24 h-24 gradient-bg rounded-full flex items-center justify-center mx-auto mb-8">
+                        <i class="fas fa-camera text-white text-4xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Drag & Drop Foto Momen</h3>
+                    <p class="text-gray-600 text-lg mb-6">atau klik untuk memilih file dari komputer</p>
+                    <input type="file" id="fileInput" class="hidden" accept="image/*" multiple>
+                    <label for="fileInput"
+                        class="inline-block px-8 py-4 gradient-bg text-white font-bold text-lg rounded-xl hover:opacity-90 transition cursor-pointer hover-lift">
+                        <i class="fas fa-folder-open mr-3"></i>Pilih Foto
+                    </label>
+                    <p class="text-gray-500 mt-6">Maksimal 5 foto • Format JPG/PNG • Max 2MB per foto</p>
+                </div>
+
+                <!-- PREVIEW FOTO -->
+                <div id="previewContainer" class="hidden">
+                    <h4 class="text-xl font-bold text-gray-900 mb-6">
+                        <i class="fas fa-images mr-3 gradient-text"></i>
+                        Preview Foto:
+                    </h4>
+                    <div id="previewImages"
+                        class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6 mb-8">
+                        <!-- Preview akan muncul di sini -->
+                    </div>
+                </div>
+
+                <!-- FORM INPUT DENGAN TAMBAHAN TEMPAT/LOKASI -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <label class="block text-gray-700 font-bold text-lg mb-3">
+                            <i class="fas fa-heading mr-2"></i>Judul Momen
+                        </label>
+                        <input type="text" id="momentTitle"
+                            class="w-full p-5 border-2 border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition text-lg"
+                            placeholder="Contoh: Study Tour, Class Party, dll">
+                    </div>
+
+                    <div>
+                        <label class="block text-gray-700 font-bold text-lg mb-3">
+                            <i class="fas fa-calendar mr-2"></i>Tanggal Momen
+                        </label>
+                        <input type="date" id="momentDate"
+                            class="w-full p-5 border-2 border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition text-lg">
+                    </div>
+
+                    <div>
+                        <label class="block text-gray-700 font-bold text-lg mb-3">
+                            <i class="fas fa-map-marker-alt mr-2"></i>Tempat / Lokasi
+                        </label>
+                        <input type="text" id="momentLocation"
+                            class="w-full p-5 border-2 border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition text-lg"
+                            placeholder="Contoh: Lab Komputer, Ruang Kelas, Aula, dll">
+                    </div>
+
+                    <div>
+                        <label class="block text-gray-700 font-bold text-lg mb-3">
+                            <i class="fas fa-users mr-2"></i>Peserta (Opsional)
+                        </label>
+                        <input type="text" id="momentParticipants"
+                            class="w-full p-5 border-2 border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition text-lg"
+                            placeholder="Contoh: Seluruh Kelas, Tim A, dll">
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <label class="block text-gray-700 font-bold text-lg mb-3">
+                            <i class="fas fa-comment-dots mr-2"></i>Deskripsi Momen
+                        </label>
+                        <textarea id="momentDescription"
+                            class="w-full p-5 border-2 border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition text-lg"
+                            rows="4" placeholder="Ceritakan momen ini dengan detail..."></textarea>
+                    </div>
+                </div>
+
+                <!-- TOMBOL UPLOAD -->
+                <div class="text-center pt-8">
+                    <button id="submitUpload"
+                        class="px-12 py-5 gradient-bg text-white font-bold text-xl rounded-2xl hover:opacity-90 transition hover-lift">
+                        <i class="fas fa-upload mr-4"></i>Upload Momen ke Galeri
+                    </button>
+                    <p class="text-gray-500 mt-6">
+                        <i class="fas fa-info-circle mr-2"></i>
+                        Data disimpan permanen di browser menggunakan Local Storage
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- INFO GALERI -->
+        <div class="glass-effect rounded-3xl p-10 max-w-5xl mx-auto">
+            <div class="text-center mb-10">
+                <h3 class="text-3xl font-bold gradient-text mb-6">
+                    <i class="fas fa-info-circle mr-4"></i>
+                    Cara Menggunakan Galeri
+                </h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <div class="text-center p-8 bg-white/50 rounded-2xl hover-lift">
+                    <div class="w-20 h-20 gradient-bg rounded-full flex items-center justify-center mx-auto mb-8">
+                        <i class="fas fa-eye text-white text-3xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-4">Lihat Momen</h4>
+                    <p class="text-gray-600">Klik card momen untuk melihat semua foto dalam momen tersebut</p>
+                </div>
+
+                <div class="text-center p-8 bg-white/50 rounded-2xl hover-lift">
+                    <div class="w-20 h-20 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-8">
+                        <i class="fas fa-upload text-white text-3xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-4">Upload Momen</h4>
+                    <p class="text-gray-600">Upload foto-foto momen terbaru kelas di form bawah</p>
+                </div>
+
+                <div class="text-center p-8 bg-white/50 rounded-2xl hover-lift">
+                    <div class="w-20 h-20 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-8">
+                        <i class="fas fa-database text-white text-3xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-4">Penyimpanan</h4>
+                    <p class="text-gray-600">Data tersimpan permanen di browser (Local Storage)</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- MODAL UNTUK FOTO-FOTO DALAM MOMEN -->
+    <div class="modal" id="momentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <h2 id="modalMomentTitle" class="text-2xl md:text-3xl font-bold"></h2>
+                    <p id="modalMomentDate" class="text-white/90 mt-2"></p>
+                </div>
+                <button id="closeMomentModal" class="text-3xl hover:text-gray-300">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p id="modalMomentDescription" class="text-gray-700 text-lg mb-8"></p>
+
+                <div class="mb-8 p-6 bg-gray-50 rounded-2xl">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="text-center p-4">
+                            <div class="text-3xl font-bold gradient-text mb-2" id="modalPhotoCount">0</div>
+                            <div class="text-gray-600">Foto</div>
+                        </div>
+                        <div class="text-center p-4">
+                            <div class="text-3xl font-bold gradient-text mb-2" id="modalLocation">-</div>
+                            <div class="text-gray-600">Lokasi</div>
+                        </div>
+                        <div class="text-center p-4">
+                            <div class="text-3xl font-bold gradient-text mb-2" id="modalParticipants">-</div>
+                            <div class="text-gray-600">Peserta</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="text-xl font-bold text-gray-900 mb-6">Foto-foto dalam Momen Ini:</h3>
+                <div id="momentPhotos" class="photos-grid">
+                    <!-- Foto-foto akan dimuat di sini -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER MODERN -->
+    <footer class="gradient-bg text-white py-16 mt-20">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-8 md:mb-0">
+                    <div class="flex items-center space-x-4 mb-6">
+                        <div class="w-16 h-16 bg-white/20 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-images text-3xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-3xl font-bold">Galeri Momen RPL</h3>
+                            <p class="text-white/80 text-lg">Kenangan Digital 2024</p>
+                        </div>
+                    </div>
+                    <p class="text-white/70 max-w-lg text-lg">
+                        Kumpulkan dan abadikan setiap momen berharga bersama kelas RPL 2024.
+                        Data tersimpan otomatis di browser menggunakan Local Storage.
+                    </p>
+                </div>
+
+                <div class="flex space-x-8">
+                    <a href="index.html"
+                        class="w-14 h-14 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition text-xl">
+                        <i class="fas fa-home"></i>
+                    </a>
+                    <a href="struktur.html"
+                        class="w-14 h-14 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition text-xl">
+                        <i class="fas fa-sitemap"></i>
+                    </a>
+                    <a href="galeri.html"
+                        class="w-14 h-14 bg-white/20 rounded-full flex items-center justify-center text-xl">
+                        <i class="fas fa-images"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="border-t border-white/20 mt-12 pt-12 text-center text-white/60">
+                <p class="text-lg">&copy; 2024 Kelas RPL. All rights reserved.
+                    <a href="index.html" class="text-white/80 hover:text-white mx-2">Home</a> •
+                    <a href="struktur.html" class="text-white/80 hover:text-white mx-2">Struktur</a> •
+                    <a href="galeri.html" class="text-white/80 hover:text-white mx-2">Galeri</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Scroll to Top -->
+    <div class="fixed bottom-8 right-8 w-16 h-16 gradient-bg rounded-full flex items-center justify-center shadow-2xl cursor-pointer hover-lift z-40"
+        onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
+        <i class="fas fa-arrow-up text-white text-2xl"></i>
+    </div>
+
+    <script>
+        // ==================== LOCAL STORAGE FUNCTIONS ====================
+        const STORAGE_KEY = 'rpl_class_moments_v2'; // Changed key to force new storage
+
+        // Function to save moments to Local Storage
+        function saveMomentsToStorage(moments) {
+            try {
+                // Compress data before saving (remove extra whitespace)
+                const momentsToSave = JSON.parse(JSON.stringify(moments));
+
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(momentsToSave));
+                console.log('Data saved to Local Storage. Size:',
+                    Math.round((JSON.stringify(momentsToSave).length / 1024) * 100) / 100, 'KB');
+                updateMomentsCount();
+                return true;
+            } catch (error) {
+                console.error('Error saving to Local Storage:', error);
+                showNotification('Gagal menyimpan data. Local Storage mungkin penuh.', 'error');
+                return false;
+            }
+        }
+
+        // Function to load moments from Local Storage
+        function loadMomentsFromStorage() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    console.log('Data loaded from Local Storage. Moments:', Object.keys(parsed).length);
+                    return parsed;
+                }
+            } catch (error) {
+                console.error('Error loading from Local Storage:', error);
+            }
+            return {};
+        }
+
+        // Function to clear all data
+        function clearAllData() {
+            if (confirm('Yakin ingin menghapus semua momen? Tindakan ini tidak dapat dibatalkan!')) {
+                localStorage.removeItem(STORAGE_KEY);
+                momentsData = {};
+                renderAllMoments();
+                showNotification('Semua data telah dihapus', 'success');
+            }
+        }
+
+        // Function to update moments count display
+        function updateMomentsCount() {
+            const count = Object.keys(momentsData).length;
+            document.getElementById('totalMomentsCount').textContent = count;
+        }
+
+        // ==================== DATA MANAGEMENT ====================
+        let momentsData = {};
+
+        // Initialize data
+        function initializeMomentsData() {
+            console.log('Initializing moments data...');
+
+            // Hide loading indicator
+            document.getElementById('loadingIndicator').style.display = 'none';
+
+            // Load from storage
+            const savedMoments = loadMomentsFromStorage();
+
+            if (savedMoments && Object.keys(savedMoments).length > 0) {
+                momentsData = savedMoments;
+                console.log('Loaded', Object.keys(momentsData).length, 'moments from storage');
+            } else {
+                // Only create demo data if completely empty
+                console.log('No saved data found. Creating demo data...');
+                createDemoData();
+            }
+
+            updateMomentsCount();
+            renderAllMoments();
+        }
+
+        // Create demo data
+        function createDemoData() {
+            momentsData = {
+                "demo1": {
+                    id: "demo1",
+                    title: "Study Tour ke Tech Company",
+                    description: "Kunjungan edukatif ke perusahaan teknologi ternama untuk melihat langsung proses development software.",
+                    date: "10 Maret 2024",
+                    location: "Jakarta Tech Park",
+                    participants: "36 Siswa + 2 Guru",
+                    photos: [
+                        "https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=400&fit=crop",
+                        "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=600&h=400&fit=crop"
+                    ],
+                    timestamp: new Date("2024-03-10").getTime(),
+                    isDemo: true
+                },
+                "demo2": {
+                    id: "demo2",
+                    title: "Final Project Showcase",
+                    description: "Presentasi dan demo proyek akhir semester dari semua tim RPL.",
+                    date: "5 Februari 2024",
+                    location: "Lab Komputer 3",
+                    participants: "8 Tim Proyek",
+                    photos: [
+                        "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&h=400&fit=crop",
+                        "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=600&h=400&fit=crop"
+                    ],
+                    timestamp: new Date("2024-02-05").getTime(),
+                    isDemo: true
+                }
+            };
+
+            saveMomentsToStorage(momentsData);
+        }
+
+        // ==================== RENDER FUNCTIONS ====================
+        function renderAllMoments() {
+            const momentsContainer = document.getElementById('momentsContainer');
+
+            // Clear container except loading indicator
+            Array.from(momentsContainer.children).forEach(child => {
+                if (child.id !== 'loadingIndicator') {
+                    child.remove();
+                }
+            });
+
+            // Hide loading indicator
+            document.getElementById('loadingIndicator').style.display = 'none';
+
+            if (Object.keys(momentsData).length === 0) {
+                momentsContainer.innerHTML = `
+                    <div class="text-center py-16">
+                        <div class="w-20 h-20 mx-auto mb-6 bg-gray-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-images text-gray-400 text-3xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">Belum Ada Momen</h3>
+                        <p class="text-gray-600 mb-8">Upload momen pertama kamu menggunakan form di bawah!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // Convert moments object to array and sort by timestamp (newest first)
+            const momentsArray = Object.values(momentsData).sort((a, b) => b.timestamp - a.timestamp);
+
+            momentsArray.forEach(moment => {
+                const momentElement = createMomentCard(moment);
+                momentsContainer.appendChild(momentElement);
+            });
+        }
+
+        function createMomentCard(moment) {
+            const momentDiv = document.createElement('div');
+            momentDiv.className = 'moment-card glass-effect rounded-3xl shadow-2xl overflow-hidden hover-lift cursor-pointer';
+            momentDiv.setAttribute('data-moment-id', moment.id);
+
+            // Check if this is a recently uploaded moment (within 7 days)
+            const isNew = (Date.now() - moment.timestamp) < (7 * 24 * 60 * 60 * 1000);
+            const isDemo = moment.isDemo || false;
+
+            // Use first photo as thumbnail
+            const thumbnail = moment.photos && moment.photos.length > 0 ? moment.photos[0] : 'https://images.unsplash.com/photo-1542744095-fcf48d80b0fd?w=600&h=400&fit=crop';
+
+            momentDiv.innerHTML = `
+                <div class="md:flex">
+                    <div class="md:w-2/3 overflow-hidden">
+                        <img src="${thumbnail}" 
+                             alt="${moment.title}" 
+                             class="gallery-img w-full">
+                    </div>
+                    <div class="md:w-1/3 p-8 flex flex-col justify-center">
+                        <div class="flex items-center justify-between mb-6">
+                            ${isNew ?
+                    `<span class="inline-block px-4 py-2 new-badge text-white font-bold rounded-full">
+                                    <i class="fas fa-bolt mr-2"></i>BARU
+                                </span>` :
+                    `<span class="inline-block px-4 py-2 bg-gradient-to-r from-blue-500 to-blue-600 text-white font-bold rounded-full">
+                                    <i class="fas fa-images mr-2"></i>MOMEN
+                                </span>`
+                }
+                            ${isDemo ?
+                    `<span class="text-xs text-gray-500 bg-gray-100 px-3 py-1 rounded-full">
+                                    <i class="fas fa-info-circle mr-1"></i>Contoh
+                                </span>` : ''
+                }
+                        </div>
+                        <h3 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4">${moment.title}</h3>
+                        <p class="text-gray-700 text-lg mb-6 leading-relaxed">
+                            ${moment.description.substring(0, 100)}${moment.description.length > 100 ? '...' : ''}
+                        </p>
+                        <div class="moment-stats">
+                            <div class="stat-item">
+                                <div class="text-2xl font-bold gradient-text">${moment.photos.length}</div>
+                                <div class="text-gray-600 text-sm">Foto</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="text-2xl font-bold gradient-text">${formatDateShort(moment.date)}</div>
+                                <div class="text-gray-600 text-sm">Tanggal</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="text-lg font-bold text-gray-900">📍</div>
+                                <div class="text-gray-600 text-sm">${moment.location.split(',')[0]}</div>
+                            </div>
+                        </div>
+                        <div class="mt-8 text-gray-500 text-sm">
+                            <i class="far fa-calendar mr-2"></i>${moment.date} • 
+                            <i class="fas fa-map-marker-alt ml-4 mr-2"></i>${moment.location.substring(0, 20)}${moment.location.length > 20 ? '...' : ''}
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Add click event
+            momentDiv.addEventListener('click', () => openMomentModal(moment.id));
+
+            return momentDiv;
+        }
+
+        // ==================== MODAL FUNCTIONS ====================
+        const momentModal = document.getElementById('momentModal');
+        const closeMomentModal = document.getElementById('closeMomentModal');
+        const momentPhotos = document.getElementById('momentPhotos');
+
+        function openMomentModal(momentId) {
+            const moment = momentsData[momentId];
+
+            if (moment) {
+                // Set data modal
+                document.getElementById('modalMomentTitle').textContent = moment.title;
+                document.getElementById('modalMomentDescription').textContent = moment.description;
+                document.getElementById('modalMomentDate').textContent = moment.date;
+                document.getElementById('modalLocation').textContent = moment.location;
+                document.getElementById('modalParticipants').textContent = moment.participants;
+                document.getElementById('modalPhotoCount').textContent = moment.photos.length;
+
+                // Load photos
+                momentPhotos.innerHTML = '';
+                moment.photos.forEach((photoData, index) => {
+                    const photoItem = document.createElement('div');
+                    photoItem.className = 'photo-item';
+
+                    // Check if photoData is base64 or URL
+                    const src = photoData.startsWith('data:image') || photoData.startsWith('blob:')
+                        ? photoData
+                        : photoData;
+
+                    photoItem.innerHTML = `<img src="${src}" alt="${moment.title} - Foto ${index + 1}" class="modal-photo">`;
+                    momentPhotos.appendChild(photoItem);
+                });
+
+                // Add click event to modal photos
+                setTimeout(() => {
+                    document.querySelectorAll('.modal-photo').forEach(photo => {
+                        photo.addEventListener('click', function () {
+                            const fullscreenModal = document.createElement('div');
+                            fullscreenModal.className = 'fixed inset-0 bg-black z-50 flex items-center justify-center p-4';
+                            fullscreenModal.innerHTML = `
+                                <div class="relative w-full h-full flex items-center justify-center">
+                                    <img src="${this.src}" class="max-w-full max-h-full object-contain">
+                                    <button class="absolute top-4 right-4 text-white text-4xl bg-black/50 rounded-full w-12 h-12 flex items-center justify-center hover:bg-black/70" onclick="this.parentElement.parentElement.remove()">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            `;
+                            document.body.appendChild(fullscreenModal);
+                        });
+                    });
+                }, 100);
+
+                // Show modal
+                momentModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        // Close modal
+        closeMomentModal.addEventListener('click', () => {
+            momentModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+
+        // Close modal when clicking outside
+        momentModal.addEventListener('click', (e) => {
+            if (e.target === momentModal) {
+                momentModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Close with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && momentModal.classList.contains('active')) {
+                momentModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // ==================== UPLOAD FUNCTIONS ====================
+        const dropArea = document.getElementById('dropArea');
+        const fileInput = document.getElementById('fileInput');
+        const previewContainer = document.getElementById('previewContainer');
+        const previewImages = document.getElementById('previewImages');
+        const submitUpload = document.getElementById('submitUpload');
+        let uploadedFiles = [];
+
+        // Drag and Drop events
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            dropArea.addEventListener(eventName, preventDefaults, false);
+        });
+
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropArea.addEventListener(eventName, highlight, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropArea.addEventListener(eventName, unhighlight, false);
+        });
+
+        function highlight() {
+            dropArea.classList.add('dragover');
+        }
+
+        function unhighlight() {
+            dropArea.classList.remove('dragover');
+        }
+
+        // Handle drop
+        dropArea.addEventListener('drop', handleDrop, false);
+
+        function handleDrop(e) {
+            const dt = e.dataTransfer;
+            const files = Array.from(dt.files).filter(file => file.type.startsWith('image/'));
+            handleFiles(files);
+        }
+
+        // Handle file input change
+        fileInput.addEventListener('change', function () {
+            const files = Array.from(this.files).filter(file => file.type.startsWith('image/'));
+            handleFiles(files);
+        });
+
+        // Click on drop area to trigger file input
+        dropArea.addEventListener('click', () => {
+            fileInput.click();
+        });
+
+        // Handle files
+        function handleFiles(files) {
+            // Limit to 5 files
+            const limitedFiles = files.slice(0, 5);
+
+            // Check file sizes (max 2MB each)
+            const validFiles = limitedFiles.filter(file => {
+                if (file.size > 2 * 1024 * 1024) {
+                    showNotification(`File "${file.name}" terlalu besar (max 2MB)`, 'error');
+                    return false;
+                }
+                return true;
+            });
+
+            uploadedFiles = [...uploadedFiles, ...validFiles];
+            updatePreview();
+        }
+
+        // Update preview
+        function updatePreview() {
+            previewImages.innerHTML = '';
+
+            if (uploadedFiles.length > 0) {
+                previewContainer.classList.remove('hidden');
+
+                // Show file count
+                document.querySelector('#previewContainer h4').innerHTML = `
+                    <i class="fas fa-images mr-3 gradient-text"></i>
+                    Preview Foto (${uploadedFiles.length}/5):
+                `;
+
+                uploadedFiles.forEach((file, index) => {
+                    const reader = new FileReader();
+                    reader.onload = function (e) {
+                        const previewItem = document.createElement('div');
+                        previewItem.className = 'relative';
+                        previewItem.innerHTML = `
+                            <img src="${e.target.result}" class="w-full h-40 object-cover rounded-xl">
+                            <button onclick="removeFile(${index})" class="absolute -top-2 -right-2 w-8 h-8 bg-red-500 text-white rounded-full flex items-center justify-center hover:bg-red-600">
+                                <i class="fas fa-times"></i>
+                            </button>
+                            <div class="text-xs text-gray-500 truncate mt-2 px-1">${file.name} (${formatFileSize(file.size)})</div>
+                        `;
+                        previewImages.appendChild(previewItem);
+                    };
+                    reader.readAsDataURL(file);
+                });
+            } else {
+                previewContainer.classList.add('hidden');
+            }
+        }
+
+        // Remove file from preview
+        window.removeFile = function (index) {
+            uploadedFiles.splice(index, 1);
+            updatePreview();
+        };
+
+        // Handle upload submit
+        submitUpload.addEventListener('click', function () {
+            const title = document.getElementById('momentTitle').value;
+            const description = document.getElementById('momentDescription').value;
+            const date = document.getElementById('momentDate').value;
+            const location = document.getElementById('momentLocation').value;
+            const participants = document.getElementById('momentParticipants').value || "Anggota Kelas";
+
+            if (uploadedFiles.length === 0) {
+                showNotification('Pilih foto terlebih dahulu!', 'error');
+                return;
+            }
+
+            if (!title.trim()) {
+                showNotification('Isi judul momen!', 'error');
+                return;
+            }
+
+            if (!description.trim()) {
+                showNotification('Isi deskripsi momen!', 'error');
+                return;
+            }
+
+            if (!date) {
+                showNotification('Pilih tanggal momen!', 'error');
+                return;
+            }
+
+            if (!location.trim()) {
+                showNotification('Isi tempat/lokasi momen!', 'error');
+                return;
+            }
+
+            // Save new moment
+            saveNewMoment(title, description, date, location, participants);
+        });
+
+        // Save new moment with photo data as Base64
+        function saveNewMoment(title, description, date, location, participants) {
+            const originalText = submitUpload.innerHTML;
+            submitUpload.innerHTML = '<i class="fas fa-spinner fa-spin mr-3"></i>Menyimpan...';
+            submitUpload.disabled = true;
+
+            // Read all files as base64
+            const photoPromises = uploadedFiles.map(file => {
+                return new Promise((resolve) => {
+                    const reader = new FileReader();
+                    reader.onload = function (e) {
+                        // Store as base64 string
+                        resolve(e.target.result);
+                    };
+                    reader.onerror = function () {
+                        resolve(null); // Skip failed files
+                    };
+                    reader.readAsDataURL(file);
+                });
+            });
+
+            Promise.all(photoPromises).then(photoData => {
+                // Filter out null results
+                const validPhotoData = photoData.filter(photo => photo !== null);
+
+                if (validPhotoData.length === 0) {
+                    showNotification('Gagal membaca file foto', 'error');
+                    submitUpload.innerHTML = originalText;
+                    submitUpload.disabled = false;
+                    return;
+                }
+
+                // Generate new moment ID
+                const newMomentId = 'moment_' + Date.now();
+
+                // Create new moment object
+                const newMoment = {
+                    id: newMomentId,
+                    title: title,
+                    description: description,
+                    date: formatDate(date),
+                    location: location,
+                    participants: participants,
+                    photos: validPhotoData, // Store as base64 strings
+                    timestamp: Date.now(),
+                    isDemo: false
+                };
+
+                // Add to momentsData
+                momentsData[newMomentId] = newMoment;
+
+                // Save to Local Storage
+                const saved = saveMomentsToStorage(momentsData);
+
+                if (saved) {
+                    // Re-render all moments
+                    renderAllMoments();
+
+                    // Reset form
+                    resetUploadForm();
+
+                    // Show success message
+                    showNotification('Momen berhasil disimpan! Data akan tetap ada setelah refresh.', 'success');
+
+                    // Scroll to top to see new moment
+                    setTimeout(() => {
+                        document.getElementById('momentsContainer').scrollIntoView({ behavior: 'smooth' });
+                    }, 500);
+                }
+
+                // Restore button
+                submitUpload.innerHTML = originalText;
+                submitUpload.disabled = false;
+            });
+        }
+
+        // ==================== UTILITY FUNCTIONS ====================
+        // Format date
+        function formatDate(dateString) {
+            try {
+                const date = new Date(dateString);
+                // Check if date is valid
+                if (isNaN(date.getTime())) {
+                    return "Tanggal tidak valid";
+                }
+                const options = { day: 'numeric', month: 'long', year: 'numeric' };
+                return date.toLocaleDateString('id-ID', options);
+            } catch (error) {
+                return dateString; // Return original if formatting fails
+            }
+        }
+
+        // Format date short
+        function formatDateShort(dateString) {
+            try {
+                const date = new Date(dateString);
+                if (isNaN(date.getTime())) return "??";
+                return date.getDate();
+            } catch {
+                return "??";
+            }
+        }
+
+        // Format file size
+        function formatFileSize(bytes) {
+            if (bytes < 1024) return bytes + ' B';
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+            return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+        }
+
+        // Reset upload form
+        function resetUploadForm() {
+            uploadedFiles = [];
+            document.getElementById('momentTitle').value = '';
+            document.getElementById('momentDescription').value = '';
+            document.getElementById('momentDate').value = '';
+            document.getElementById('momentLocation').value = '';
+            document.getElementById('momentParticipants').value = '';
+            previewContainer.classList.add('hidden');
+
+            // Reset date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('momentDate').value = today;
+        }
+
+        // Show notification
+        function showNotification(message, type) {
+            // Remove existing notifications
+            document.querySelectorAll('.notification').forEach(n => n.remove());
+
+            const notification = document.createElement('div');
+            notification.className = `notification fixed top-8 right-8 px-6 py-4 rounded-xl shadow-2xl z-50 animate-slideIn ${type === 'success' ? 'bg-green-500 text-white' : 'bg-red-500 text-white'}`;
+            notification.innerHTML = `
+                <div class="flex items-center">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'} mr-3 text-xl"></i>
+                    <span class="font-bold">${message}</span>
+                </div>
+            `;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.remove();
+                }
+            }, 4000);
+        }
+
+        // ==================== INITIALIZATION ====================
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function () {
+            console.log('DOM loaded, initializing...');
+            initializeMomentsData();
+
+            // Set default date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('momentDate').value = today;
+
+            // Add storage change listener
+            window.addEventListener('storage', function (e) {
+                if (e.key === STORAGE_KEY) {
+                    console.log('Storage changed, reloading data...');
+                    initializeMomentsData();
+                }
+            });
+        });
+
+        // Add animation style
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes spin {
+                0% { transform: rotate(0deg); }
+                100% { transform: rotate(360deg); }
+            }
+            .animate-slideIn {
+                animation: slideIn 0.3s ease;
+            }
+            .spinner {
+                border: 4px solid #f3f3f3;
+                border-top: 4px solid #667eea;
+                border-radius: 50%;
+                width: 40px;
+                height: 40px;
+                animation: spin 1s linear infinite;
+                margin: 20px auto;
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Add global function for clear data
+        window.clearAllData = clearAllData;
+    </script>
+</body>
+
+</html>

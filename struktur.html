@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Struktur Kelas - RPL Class</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .hero-title {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .animated-underline {
+            position: relative;
+            display: inline-block;
+        }
+
+        .animated-underline::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            bottom: -5px;
+            left: 0;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transform: scaleX(0);
+            transform-origin: bottom right;
+            transition: transform 0.3s ease;
+        }
+
+        .animated-underline:hover::after {
+            transform: scaleX(1);
+            transform-origin: bottom left;
+        }
+
+        .photo-frame {
+            width: 160px;
+            height: 160px;
+            border: 5px solid white;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+
+<body class="bg-gradient-to-br from-gray-50 to-gray-100">
+    <!-- NAVBAR GLASSMORPHISM -->
+    <header class="sticky top-0 z-50 glass-effect shadow-lg">
+        <nav class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Logo dengan ikon -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 gradient-bg rounded-lg flex items-center justify-center">
+                        <i class="fas fa-code text-white text-xl"></i>
+                    </div>
+                    <a href="index.html" class="text-2xl font-bold text-gray-900">
+                        <span class="gradient-text">XI RPL</span>
+                        <span class="text-gray-700">Class</span>
+                    </a>
+                </div>
+
+                <!-- Menu Navigasi - Galeri dihapus -->
+                <div class="space-x-8 hidden md:flex">
+                    <a href="index.html"
+                        class="text-gray-700 hover:text-indigo-600 font-medium animated-underline py-2">
+                        <i class="fas fa-home mr-2"></i>Home
+                    </a>
+                    <a href="struktur.html" class="text-indigo-600 font-medium animated-underline py-2">
+                        <i class="fas fa-sitemap mr-2"></i>Struktur
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <button class="md:hidden text-gray-700">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6 py-16 md:py-20">
+        <!-- HEADER -->
+        <div class="text-center mb-16">
+            <h1 class="hero-title text-4xl md:text-6xl font-black text-gray-900 mb-6">
+                Struktur <span class="gradient-text">Organisasi</span>
+            </h1>
+            <div class="relative inline-block mb-8">
+                <p class="text-xl md:text-2xl text-gray-700 font-light italic relative z-10 px-6">
+                    // Teamwork makes the dream work
+                </p>
+                <div class="absolute -inset-4 gradient-bg opacity-10 blur-xl rounded-full"></div>
+            </div>
+            <p class="text-gray-600 max-w-2xl mx-auto">
+                Kenali tim yang bertanggung jawab dalam mengelola kelas RPL 2024.
+                Setiap anggota memiliki peran penting dalam keberlangsungan pembelajaran.
+            </p>
+        </div>
+
+        <!-- STRUKTUR GRID -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 max-w-7xl mx-auto">
+
+            <!-- WALI KELAS -->
+            <div class="glass-effect rounded-2xl shadow-xl overflow-hidden hover-lift">
+                <div class="p-8 text-center">
+                    <!-- Foto -->
+                    <div class="photo-frame rounded-full mx-auto mb-6 overflow-hidden gradient-bg">
+                        <img src="/web_kelas/miss_bilqis.jpg" alt="Wali Kelas" class="w-full h-full object-cover">
+                    </div>
+
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">Miss Bilqis</h3>
+                    <div class="inline-block px-4 py-1 gradient-bg text-white text-sm font-semibold rounded-full mb-4">
+                        WALI KELAS
+                    </div>
+                    <p class="text-gray-600 mb-6">Guru Pembimbing & Penanggung Jawab</p>
+
+                    <a href="wali_kelas.html"
+                        class="inline-flex items-center px-5 py-2.5 gradient-bg text-white font-medium rounded-lg hover:opacity-90 transition">
+                        <i class="fas fa-eye mr-2"></i>Lihat Profil
+                    </a>
+                </div>
+            </div>
+
+            <!-- KETUA KELAS -->
+            <div class="glass-effect rounded-2xl shadow-xl overflow-hidden hover-lift">
+                <div class="p-8 text-center">
+                    <!-- Foto -->
+                    <div
+                        class="photo-frame rounded-full mx-auto mb-6 overflow-hidden bg-gradient-to-r from-yellow-400 to-orange-400">
+                        <img src="/web_kelas/azka.jpg" alt="Ketua Kelas" class="w-full h-full object-cover">
+                    </div>
+
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">Khiyar Azka</h3>
+                    <div
+                        class="inline-block px-4 py-1 bg-yellow-500 text-white text-sm font-semibold rounded-full mb-4">
+                        KETUA
+                    </div>
+                    <p class="text-gray-600 mb-6">Pemimpin & Koordinator Utama</p>
+
+                    <a href="ketua_kelas.html"
+                        class="inline-flex items-center px-5 py-2.5 bg-gradient-to-r from-yellow-500 to-orange-500 text-white font-medium rounded-lg hover:opacity-90 transition">
+                        <i class="fas fa-crown mr-2"></i>Liat Profil
+                    </a>
+                </div>
+            </div>
+
+            <!-- WAKIL KETUA -->
+            <div class="glass-effect rounded-2xl shadow-xl overflow-hidden hover-lift">
+                <div class="p-8 text-center">
+                    <!-- Foto -->
+                    <div
+                        class="photo-frame rounded-full mx-auto mb-6 overflow-hidden bg-gradient-to-r from-blue-400 to-cyan-400">
+                        <img src="/web_kelas/faris.jpg" alt="Wakil Ketua" class="w-full h-full object-cover">
+                    </div>
+
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">Muhammad Farizd</h3>
+                    <div
+                        class="inline-block px-4 py-1 bg-gradient-to-r from-blue-500 to-cyan-500 text-white text-sm font-semibold rounded-full mb-4">
+                        WAKIL KETUA
+                    </div>
+                    <p class="text-gray-600 mb-6">Asisten & Pendamping Ketua</p>
+
+                    <a href="wakil_ketua_kelas.html"
+                        class="inline-flex items-center px-5 py-2.5 bg-gradient-to-r from-blue-500 to-cyan-500 text-white font-medium rounded-lg hover:opacity-90 transition">
+                        <i class="fas fa-user-check mr-2"></i>Lihat Profil
+                    </a>
+                </div>
+            </div>
+
+            <!-- SEKRETARIS -->
+            <div class="glass-effect rounded-2xl shadow-xl overflow-hidden hover-lift">
+                <div class="p-8 text-center">
+                    <!-- Foto -->
+                    <div
+                        class="photo-frame rounded-full mx-auto mb-6 overflow-hidden bg-gradient-to-r from-green-400 to-emerald-400">
+                        <img src="/web_kelas/alisha.jpg" alt="Sekretaris" class="w-full h-full object-cover">
+                    </div>
+
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">Alisha Mumtaza</h3>
+                    <div
+                        class="inline-block px-4 py-1 bg-gradient-to-r from-green-500 to-emerald-500 text-white text-sm font-semibold rounded-full mb-4">
+                        SEKRETARIS
+                    </div>
+                    <p class="text-gray-600 mb-6">Pengelola Administrasi</p>
+
+                    <a href="sekretaris.html"
+                        class="inline-flex items-center px-5 py-2.5 bg-gradient-to-r from-green-500 to-emerald-500 text-white font-medium rounded-lg hover:opacity-90 transition">
+                        <i class="fas fa-clipboard mr-2"></i>Lihat Profil
+                    </a>
+                </div>
+            </div>
+
+            <!-- BENDAHARA -->
+            <div class="glass-effect rounded-2xl shadow-xl overflow-hidden hover-lift">
+                <div class="p-8 text-center">
+                    <!-- Foto -->
+                    <div
+                        class="photo-frame rounded-full mx-auto mb-6 overflow-hidden bg-gradient-to-r from-orange-400 to-amber-400">
+                        <img src="/web_kelas/lea.jpg" alt="Bendahara" class="w-full h-full object-cover">
+                    </div>
+
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">Halwa Quinnkhaira</h3>
+                    <div
+                        class="inline-block px-4 py-1 bg-gradient-to-r from-orange-500 to-amber-500 text-white text-sm font-semibold rounded-full mb-4">
+                        BENDAHARA
+                    </div>
+                    <p class="text-gray-600 mb-6">Pengelola Keuangan</p>
+
+                    <a href="bendahara.html"
+                        class="inline-flex items-center px-5 py-2.5 bg-gradient-to-r from-orange-500 to-amber-500 text-white font-medium rounded-lg hover:opacity-90 transition">
+                        <i class="fas fa-coins mr-2"></i>Lihat Profil
+                    </a>
+                </div>
+            </div>
+
+            <!-- KEBERSIHAN 1 -->
+            <div class="glass-effect rounded-2xl shadow-xl overflow-hidden hover-lift">
+                <div class="p-8 text-center">
+                    <!-- Foto -->
+                    <div
+                        class="photo-frame rounded-full mx-auto mb-6 overflow-hidden bg-gradient-to-r from-teal-400 to-emerald-400">
+                        <img src="/web_kelas/zaka.jpeg" alt="Kebersihan 1" class="w-full h-full object-cover">
+                    </div>
+
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">Zakariya Ahmad</h3>
+                    <div
+                        class="inline-block px-4 py-1 bg-gradient-to-r from-teal-500 to-emerald-500 text-white text-sm font-semibold rounded-full mb-4">
+                        KEBERSIHAN 1
+                    </div>
+                    <p class="text-gray-600 mb-6">Koordinator Kebersihan</p>
+
+                    <a href="kebersihan1.html"
+                        class="inline-flex items-center px-5 py-2.5 bg-gradient-to-r from-teal-500 to-emerald-500 text-white font-medium rounded-lg hover:opacity-90 transition">
+                        <i class="fas fa-broom mr-2"></i>Lihat Profil
+                    </a>
+                </div>
+            </div>
+
+            <!-- KEBERSIHAN 2 -->
+            <div class="glass-effect rounded-2xl shadow-xl overflow-hidden hover-lift">
+                <div class="p-8 text-center">
+                    <!-- Foto -->
+                    <div
+                        class="photo-frame rounded-full mx-auto mb-6 overflow-hidden bg-gradient-to-r from-teal-400 to-emerald-400">
+                        <img src="/web_kelas/mastura.jpeg" alt="Kebersihan 2" class="w-full h-full object-cover">
+                    </div>
+
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">Mastura Sulaiman</h3>
+                    <div
+                        class="inline-block px-4 py-1 bg-gradient-to-r from-teal-500 to-emerald-500 text-white text-sm font-semibold rounded-full mb-4">
+                        KEBERSIHAN 2
+                    </div>
+                    <p class="text-gray-600 mb-6">Koordinator Kebersihan</p>
+
+                    <a href="kebersihan1.html"
+                        class="inline-flex items-center px-5 py-2.5 bg-gradient-to-r from-teal-500 to-emerald-500 text-white font-medium rounded-lg hover:opacity-90 transition">
+                        <i class="fas fa-broom mr-2"></i>Lihat Profil
+                    </a>
+                </div>
+            </div>
+
+            <!-- ANGGOTA -->
+            <div class="glass-effect rounded-2xl shadow-xl overflow-hidden hover-lift">
+                <div class="p-8 text-center">
+                    <!-- Foto -->
+                    <div
+                        class="photo-frame rounded-full mx-auto mb-6 overflow-hidden bg-gradient-to-r from-gray-300 to-gray-400">
+                        <img src="/web_kelas/aufa.jpg" alt="Anggota" class="w-full h-full object-cover">
+                    </div>
+
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">Aufa Abdul</h3>
+                    <div class="inline-block px-4 py-1 bg-gray-600 text-white text-sm font-semibold rounded-full mb-4">
+                        ANGGOTA
+                    </div>
+                    <p class="text-gray-600 mb-6">Anggota Kelas</p>
+
+                    <a href="anggota1.html"
+                        class="inline-flex items-center px-5 py-2.5 bg-gray-600 text-white font-medium rounded-lg hover:bg-gray-700 transition">
+                        <i class="fas fa-user mr-2"></i>Lihat Profil
+                    </a>
+                </div>
+            </div>
+
+            <!-- ANGGOTA -->
+            <div class="glass-effect rounded-2xl shadow-xl overflow-hidden hover-lift">
+                <div class="p-8 text-center">
+                    <!-- Foto -->
+                    <div
+                        class="photo-frame rounded-full mx-auto mb-6 overflow-hidden bg-gradient-to-r from-gray-300 to-gray-400">
+                        <img src="/web_kelas/dafy.jpeg" alt="Anggota" class="w-full h-full object-cover">
+                    </div>
+
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">Dafy Idris</h3>
+                    <div class="inline-block px-4 py-1 bg-gray-600 text-white text-sm font-semibold rounded-full mb-4">
+                        ANGGOTA
+                    </div>
+                    <p class="text-gray-600 mb-6">Anggota Kelas</p>
+
+                    <a href="anggota2.html"
+                        class="inline-flex items-center px-5 py-2.5 bg-gray-600 text-white font-medium rounded-lg hover:bg-gray-700 transition">
+                        <i class="fas fa-user mr-2"></i>Lihat Profil
+                    </a>
+                </div>
+            </div>
+
+            <!-- ANGGOTA -->
+            <div class="glass-effect rounded-2xl shadow-xl overflow-hidden hover-lift">
+                <div class="p-8 text-center">
+                    <!-- Foto -->
+                    <div
+                        class="photo-frame rounded-full mx-auto mb-6 overflow-hidden bg-gradient-to-r from-gray-300 to-gray-400">
+                        <img src="/web_kelas/abyan.jpeg" alt="Anggota" class="w-full h-full object-cover">
+                    </div>
+
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">Abyan Mulki</h3>
+                    <div class="inline-block px-4 py-1 bg-gray-600 text-white text-sm font-semibold rounded-full mb-4">
+                        ANGGOTA
+                    </div>
+                    <p class="text-gray-600 mb-6">Anggota Kelas</p>
+
+                    <a href="anggota3.html"
+                        class="inline-flex items-center px-5 py-2.5 bg-gray-600 text-white font-medium rounded-lg hover:bg-gray-700 transition">
+                        <i class="fas fa-user mr-2"></i>Lihat Profil
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- CATATAN -->
+        <div class="mt-16 p-6 glass-effect rounded-2xl max-w-3xl mx-auto text-center">
+            <h3 class="text-lg font-semibold gradient-text mb-2">
+                <i class="fas fa-info-circle mr-2"></i>Informasi
+            </h3>
+            <p class="text-gray-700">
+                Klik tombol "Lihat Profil" untuk melihat informasi lebih detail tentang setiap anggota struktur kelas.
+                Kamu bisa menambahkan lebih banyak anggota sesuai kebutuhan kelasmu.
+            </p>
+        </div>
+    </main>
+
+    <!-- FOOTER MODERN -->
+    <footer class="gradient-bg text-white py-12 mt-20">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-users text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold">Struktur Kelas</h3>
+                            <p class="text-white/80">RPL Class 2024</p>
+                        </div>
+                    </div>
+                    <p class="text-white/70 max-w-md">
+                        Website struktur organisasi kelas RPL.
+                        Menampilkan profil anggota pengurus kelas.
+                    </p>
+                </div>
+
+                <div class="flex space-x-6">
+                    <a href="index.html"
+                        class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition">
+                        <i class="fas fa-home"></i>
+                    </a>
+                    <a href="struktur.html"
+                        class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition">
+                        <i class="fas fa-sitemap"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="border-t border-white/20 mt-8 pt-8 text-center text-white/60">
+                <p>&copy; 2026 Kelas RPL. All rights reserved. <a href="index.html"
+                        class="text-white/80 hover:text-white">Kembali ke Home</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Element untuk efek -->
+    <div
+        class="fixed bottom-10 right-10 w-16 h-16 gradient-bg rounded-full flex items-center justify-center shadow-2xl cursor-pointer hover-lift z-40">
+        <i class="fas fa-arrow-up text-white text-xl"></i>
+    </div>
+
+    <script>
+        // Simple scroll to top
+        document.querySelector('.fixed.bottom-10').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+
+</html>
